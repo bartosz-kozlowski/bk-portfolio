@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business process automation: where to start | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="Which tasks in a company are worth automating, how to work out whether it pays off, and when a script is enough instead of AI."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"
+    />
+    <meta property="og:title" content="What is worth automating, and what is better left alone" />
+    <meta
+      property="og:description"
+      content="Which tasks in a company are worth automating, how to work out whether it pays off, and when a script is enough instead of AI."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg" />
+    <meta property="article:published_time" content="2026-12-18" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "What is worth automating, and what is better left alone",
+            "description": "Which tasks in a company are worth automating, how to work out whether it pays off, and when a script is enough instead of AI.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg",
+            "datePublished": "2026-12-18",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "automation, AI, processes",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "What is worth automating, and what is better left alone",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a class="lang" href="../automatyzacja.html" hreflang="pl" lang="pl" aria-label="Wersja polska"
+          >PL</a
+        >
+      </div>
+      <article>
+        <h1><mark>What is worth automating, and what is better left alone</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-12-18">18 December 2026</time> · automation, AI, processes
+        </p>
+        <div class="bx">
+          <p>
+            Every morning somebody downloads a file, copies a few columns into a spreadsheet and sends it on.
+            It takes a quarter of an hour, so nobody makes a fuss about it. Over a year, though, it is 55
+            hours, or almost a week and a half of one person’s work spent on copy and paste.
+          </p>
+          <pre><code>15 minutes × 220 working days = 55 hours a year</code></pre>
+          <h2>How to recognise a good candidate</h2>
+          <ul>
+            <li><strong>It repeats often</strong> and looks much the same every time.</li>
+            <li>
+              <strong>It can be described with rules.</strong> If you can explain the task to a new person on
+              one page, a computer will manage too.
+            </li>
+            <li>
+              <strong>It is easy to get wrong.</strong> Retyping numbers in the afternoon is a recipe for
+              typos.
+            </li>
+            <li>
+              <strong>Somebody is waiting for it.</strong> A report ready at seven in the morning is worth
+              more than the same report at noon.
+            </li>
+          </ul>
+          <p>
+            Typical examples are recurring reports,
+            <a href="data-collection-and-scraping.html">moving data between systems</a>, collecting e-mail
+            attachments and deadline reminders. Among other things, I have built weekly reports that send
+            themselves by e-mail.
+          </p>
+          <h2>Do the maths first</h2>
+          <p>
+            Say that automating that quarter of an hour takes 16 hours, and looking after it takes one hour a
+            month. In the first year you spend 28 hours and save 55. It pays off, and even more so in the
+            years that follow.
+          </p>
+          <p>
+            The same solution for a task that takes ten minutes once a month saves two hours a year. Good
+            written instructions are the better choice here.
+          </p>
+          <h2>Simplify first, then automate</h2>
+          <p>
+            Before the first line of code is written, it is worth asking why the task exists at all. Sometimes
+            there is a report nobody reads any more, or a step added years ago because of a system that is
+            long gone. Automating a mess gives you the same mess, only faster.
+          </p>
+          <h2>Where AI helps and where a script will do</h2>
+          <p>
+            If the data has a fixed layout, an ordinary script is cheaper, faster and gives the same result
+            every time. AI is useful where the input is messy: the body of an e-mail, a description in free
+            text, documents that all look different.
+          </p>
+          <p>
+            Splitting the roles works well. A language model reads the data from the text, ordinary code
+            checks whether it makes sense, and doubtful cases go to a person.
+          </p>
+          <h2>Leave decisions to people</h2>
+          <p>
+            Not everything should happen by itself. Preparing a bank transfer or a reply to a customer can be
+            automated, but approval is better left to a person. Preparation usually takes the most time, while
+            mistakes in the last step cost the most.
+          </p>
+          <h2>The automation everyone forgets about</h2>
+          <p>
+            Good automation is invisible, and that is also its weakness. When it stops working nobody notices,
+            because everyone has got out of the habit of checking. So each one should have three things:
+          </p>
+          <ul>
+            <li>a notification when something fails, but also when it does not start at all,</li>
+            <li>a history showing what it did and when,</li>
+            <li>a short description of how to do the task by hand if needed.</li>
+          </ul>
+          <h2>Where to start</h2>
+          <p>
+            For a week, write down the tasks you do on autopilot and how long they take. Then pick one that is
+            frequent, boring and low-risk. A small automation that works from next week will give you more
+            than a grand plan to automate the whole company.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="data-collection-and-scraping.html"
+          ><b>Getting data is easy. Having it tomorrow is hard</b
+          ><span
+            >Sources change, each one names the same thing differently, and a script can break in silence.
+            What begins after the first successful download.</span
+          ></a
+        ><a href="vibe-coding.html"
+          ><b>Vibe coding: a prototype in a weekend, but what about Monday?</b
+          ><span
+            >AI will write a working app even if you cannot code. What it really speeds up, and where the hard
+            part begins.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>

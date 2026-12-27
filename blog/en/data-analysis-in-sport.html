@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data analysis in sport: the NBA and football | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="How data analysis changed three-point shooting in the NBA, why the edge disappeared and where football tracking data comes from. With sources."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"
+    />
+    <meta property="og:title" content="How data analysis changed sport, and then outdid itself" />
+    <meta
+      property="og:description"
+      content="How data analysis changed three-point shooting in the NBA, why the edge disappeared and where football tracking data comes from. With sources."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/playerb.png" />
+    <meta property="article:published_time" content="2026-11-19" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "How data analysis changed sport, and then outdid itself",
+            "description": "How data analysis changed three-point shooting in the NBA, why the edge disappeared and where football tracking data comes from. With sources.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/playerb.png",
+            "datePublished": "2026-11-19",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "data analysis, sport, computer vision",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "How data analysis changed sport, and then outdid itself",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a
+          class="lang"
+          href="../analiza-danych-w-sporcie.html"
+          hreflang="pl"
+          lang="pl"
+          aria-label="Wersja polska"
+          >PL</a
+        >
+      </div>
+      <article>
+        <h1><mark>How data analysis changed sport, and then outdid itself</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-11-19">19 November 2026</time> · data analysis, sport, computer vision
+        </p>
+        <div class="bx">
+          <img
+            src="../../img/playerb.png"
+            alt="Match analysis in MatchVision: detected players and a 2D tactical map"
+            width="1919"
+            height="1079"
+          />
+          <p>
+            In the 2010-11 season, three-pointers made up 22.2% of shots in the NBA. Ten years later it was
+            39.2%. The hoop is at the same height, but the game looks different because somebody worked out
+            what pays off.
+          </p>
+          <h2>Simple maths</h2>
+          <p>
+            What matters is not how often you score but how many points an average attempt brings. Making 36%
+            of threes is worth the same as making 54% of twos. Look only at accuracy and the first player
+            seems weaker, although both give the team the same.
+          </p>
+          <pre><code>shot value = accuracy × points</code></pre>
+          <h2>And then the edge was gone</h2>
+          <p>
+            Shane Sanders and Justin Ehrlich of Syracuse University checked whether this still holds.
+            <a
+              href="https://news.syr.edu/2024/02/09/deflation-study-shows-nba-3-point-shot-has-lost-its-value/"
+              target="_blank"
+              rel="noopener"
+              >The university described their study in February 2024</a
+            >. They found that since the 2017-18 season the average three has been worth less than the average
+            two.
+          </p>
+          <p>
+            In 2022-23 it was 1.083 points against 1.096. With free throws after fouls included, the gap
+            grows: 1.094 against 1.181.
+          </p>
+          <p>
+            The authors do not say that Stephen Curry should stop shooting from distance. In their view it is
+            average shooters who should do it less often. Bear in mind that this is a preprint, not a
+            peer-reviewed article.
+          </p>
+          <p>
+            For me this is the most interesting lesson of the whole story. The conclusion from the data was
+            right, but once everyone acted on it, the game itself changed. Analysis has to be repeated,
+            because it describes the world before the decisions that were based on it.
+          </p>
+          <h2>Football is harder</h2>
+          <p>
+            Basketball has plenty of points, while a football match has a few goals, so the score alone says
+            little. <a href="data-collection-and-scraping.html">You need data</a> on what happened in between:
+            passes, shots and player positions.
+          </p>
+          <p>
+            A
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7919358" target="_blank" rel="noopener"
+              >survey published in 2021</a
+            >
+            asked 145 coaches, analysts, scouts and directors from 42 countries about this. 83% used event
+            data such as shots and passes, but only 52% used data on player positions. Newer metrics based on
+            positions were rated as less useful.
+          </p>
+          <h2>Where player positions come from</h2>
+          <p>
+            That was the job of MatchVision, a team project I worked on. The system takes a match recording,
+            detects the players and the ball, tracks them and places them on a 2D map of the pitch. My part
+            included recognising who plays for which team, and the interactive tactical map.
+          </p>
+          <p>
+            The team split works without prior training on particular kits and reached 96.2% accuracy on five
+            test matches. That is a lot, but it also means a few assignments in a hundred are wrong. A coach
+            should know this before drawing conclusions from the map.
+          </p>
+          <h2>Not just sport</h2>
+          <p>
+            The same goes for companies. Good analysis tells you what has paid off so far. For it to keep
+            helping, you need to check now and then whether it has changed the world around it.
+          </p>
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a
+                href="https://news.syr.edu/2024/02/09/deflation-study-shows-nba-3-point-shot-has-lost-its-value/"
+                target="_blank"
+                rel="noopener"
+                >Deflation: Study Shows NBA 3-Point Shot Has Lost Its Value</a
+              >, Syracuse University, 2024.
+            </li>
+            <li>
+              M. Herold, M. Kempe, P. Bauer, T. Meyer,
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7919358" target="_blank" rel="noopener"
+                >Attacking Key Performance Indicators in Soccer</a
+              >, Journal of Sports Science and Medicine, 2021.
+            </li>
+          </ul>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="how-valuation-engine-works.html"
+          ><b>What is it worth? How a valuation engine works</b
+          ><span
+            >Similar listings, adjustments and a weighted average. Why a good valuation is not one number but
+            a number with reasons.</span
+          ></a
+        ><a href="data-collection-and-scraping.html"
+          ><b>Getting data is easy. Having it tomorrow is hard</b
+          ><span
+            >Sources change, each one names the same thing differently, and a script can break in silence.
+            What begins after the first successful download.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>

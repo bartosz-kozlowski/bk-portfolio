@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scraping i pozyskiwanie danych: co jest trudne | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="Pozyskiwanie danych z wielu źródeł: normalizacja, scraping zmieniających się stron, alarmy i plan na awarię. Co zaplanować, zanim zaczniesz."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html"
+    />
+    <meta property="og:title" content="Zdobyć dane jest łatwo. Trudno mieć je też jutro" />
+    <meta
+      property="og:description"
+      content="Pozyskiwanie danych z wielu źródeł: normalizacja, scraping zmieniających się stron, alarmy i plan na awarię. Co zaplanować, zanim zaczniesz."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg" />
+    <meta property="article:published_time" content="2026-12-04" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Zdobyć dane jest łatwo. Trudno mieć je też jutro",
+            "description": "Pozyskiwanie danych z wielu źródeł: normalizacja, scraping zmieniających się stron, alarmy i plan na awarię. Co zaplanować, zanim zaczniesz.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg",
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-28",
+            "inLanguage": "pl",
+            "keywords": "dane, scraping, integracje",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Zdobyć dane jest łatwo. Trudno mieć je też jutro",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../index.html#blog">Bartosz Kozłowski</a
+        ><a
+          class="lang"
+          href="en/data-collection-and-scraping.html"
+          hreflang="en"
+          lang="en"
+          aria-label="English version"
+          >EN</a
+        >
+      </div>
+      <article>
+        <h1><mark>Zdobyć dane jest łatwo. Trudno mieć je też jutro</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-12-04">4 grudnia 2026</time> · dane, scraping, integracje
+        </p>
+        <div class="bx">
+          <p>
+            Pierwsze pobranie danych idzie szybko. Piszesz skrypt, tabela się zapełnia i wygląda na to, że
+            temat jest zamknięty. Tymczasem to dopiero początek, bo dane nie są czymś, co zdobywa się raz.
+            Trzeba je zdobywać codziennie, a źródło nic Ci nie obiecywało.
+          </p>
+          <h2>Każde źródło mówi innym językiem</h2>
+          <p>
+            Jedno źródło to jeszcze nie problem. Kłopot zaczyna się przy drugim i trzecim, bo każde opisuje to
+            samo po swojemu:
+          </p>
+          <pre><code>źródło A:  "Warszawa", 12 000 zł, 03.04.2026
+źródło B:  "WAW", 12000.00 PLN, 2026-04-03
+źródło C:  "Warsaw", 12 tys., 04/03/26</code></pre>
+          <p>
+            Dla człowieka to trzy razy ta sama informacja. Dla programu to trzy różne miasta, trzy różne kwoty
+            i data, przy której nie wiadomo, czy chodzi o marzec, czy o kwiecień.
+          </p>
+          <p>
+            Dlatego dane trzeba znormalizować, czyli sprowadzić do jednej postaci: wspólne nazwy, jednostki,
+            waluty i formaty. Potrzebny jest do tego słownik odpowiedników, a on nigdy nie jest skończony. Co
+            jakiś czas pojawia się nowa nazwa, nowy skrót albo literówka. Nieznaną wartość lepiej odłożyć do
+            sprawdzenia, niż zgadywać, co autor miał na myśli.
+          </p>
+          <h2>Strona, która wczoraj wyglądała inaczej</h2>
+          <p>
+            Przy scrapingu, czyli zbieraniu danych prosto ze stron, dochodzi druga trudność. Strona powstała
+            dla ludzi, a nie dla Twojego skryptu, więc jej autorzy zmieniają ją, kiedy chcą i bez uprzedzenia:
+          </p>
+          <ul>
+            <li>
+              <strong>Zmienia się struktura.</strong> Cena była w jednym miejscu, po przebudowie jest w innym,
+              a skrypt dalej szuka jej po staremu.
+            </li>
+            <li>
+              <strong>Zmieniają się zabezpieczenia.</strong> Pojawiają się limity zapytań, logowanie albo
+              weryfikacja, czy po drugiej stronie jest człowiek.
+            </li>
+            <li>
+              <strong>Zmienia się treść.</strong> Pole, które zawsze było wypełnione, staje się opcjonalne
+              albo zaczyna znaczyć coś innego.
+            </li>
+          </ul>
+          <p>
+            Nowe zabezpieczenie to często sygnał, że właściciel nie chce automatycznego pobierania. Wtedy
+            zamiast się z nim ścigać, lepiej sprawdzić regulamin, poszukać oficjalnego API albo zapytać o
+            dostęp. Umowa z dostawcą bywa tańsza niż ciągłe naprawianie skryptu, a do tego pozwala spać
+            spokojnie.
+          </p>
+          <h2>Najgorsza awaria to ta cicha</h2>
+          <p>
+            Gdy skrypt się wywróci, od razu to widać. Gorzej, gdy działa dalej, kończy się sukcesem i zapisuje
+            puste pola albo wczorajsze wartości. Nikt tego nie zauważy, dopóki ktoś nie podejmie na tej
+            podstawie decyzji.
+          </p>
+          <p>
+            Dlatego sam skrypt to za mało. Potrzebny jest alarm, który pilnuje nie tylko tego, czy program
+            działa, ale też tego, co przyniósł:
+          </p>
+          <ul>
+            <li>
+              <strong>Liczba rekordów.</strong> Zwykle przychodzi ich około tysiąca, a dziś przyszło
+              czterdzieści.
+            </li>
+            <li><strong>Puste pola.</strong> Wczoraj ceny brakowało w 2% rekordów, a dziś w połowie.</li>
+            <li><strong>Świeżość.</strong> Od kiedy nie pojawiło się nic nowego?</li>
+            <li><strong>Rozsądek.</strong> Czy średnia nie skoczyła nagle dwukrotnie?</li>
+          </ul>
+          <h2>Gdy dane są kluczowe, liczy się czas</h2>
+          <p>
+            <a href="silnik-wycen.html">Jeśli od danych zależą ceny</a>, raporty albo decyzje klientów, awaria
+            źródła jest awarią produktu. Nie może czekać do poniedziałku. Warto więc wcześniej ustalić kilka
+            rzeczy:
+          </p>
+          <ul>
+            <li><strong>Kto dostaje alarm</strong> i kto go odbiera, gdy tej osoby nie ma.</li>
+            <li>
+              <strong>Co widzi użytkownik.</strong> Zwykle lepiej pokazać ostatnie dobre dane z datą niż
+              świeże, ale błędne.
+            </li>
+            <li>
+              <strong>Jak odrobić przerwę.</strong> Surowe odpowiedzi warto zachowywać, bo po poprawce można
+              je przeliczyć jeszcze raz. Tego, czego się nie pobrało, często nie da się już odzyskać.
+            </li>
+            <li>
+              <strong>Czym zastąpić źródło.</strong> Drugie źródło, nawet gorsze, to różnica między
+              utrudnieniem a przestojem.
+            </li>
+          </ul>
+          <p>
+            Nie każde źródło zasługuje na taką opiekę. Alarm o drugiej w nocy ma sens tylko tam, gdzie do rana
+            naprawdę coś się stanie.
+          </p>
+          <h2>O co zapytać na początku</h2>
+          <p>
+            Na pytanie „ile kosztuje pobranie tych danych?” uczciwa odpowiedź ma dwie części: ile kosztuje
+            zrobienie tego raz i ile kosztuje utrzymanie. Pierwsza jest zwykle mniejsza, niż się wydaje. Druga
+            zależy od tego, ile jest źródeł, jak często się zmieniają i jak szybko trzeba reagować. Lepiej
+            policzyć ją przed startem niż po pierwszej awarii.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Masz podobny problem do rozwiązania?</strong></p>
+        <a href="../index.html#contact">Napisz do mnie</a>
+      </div>
+      <h2><mark>Czytaj dalej</mark></h2>
+      <div class="bl">
+        <a href="silnik-wycen.html"
+          ><b>Ile to jest warte? Jak działa silnik wycen</b
+          ><span
+            >Podobne oferty, korekty i średnia ważona. Dlaczego dobra wycena to nie jedna liczba, tylko liczba
+            z uzasadnieniem.</span
+          ></a
+        ><a href="automatyzacja.html"
+          ><b>Co warto zautomatyzować, a co lepiej zostawić w spokoju</b
+          ><span
+            >Kwadrans dziennie to 55 godzin rocznie. Jak znaleźć w firmie zadania, które naprawdę opłaca się
+            oddać komputerowi.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../js/blog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automated valuation: how a valuation engine works | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="How automated valuation works: finding similar listings, adjusting for differences, weighted averages and checking the result, with an example."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"
+    />
+    <meta property="og:title" content="What is it worth? How a valuation engine works" />
+    <meta
+      property="og:description"
+      content="How automated valuation works: finding similar listings, adjusting for differences, weighted averages and checking the result, with an example."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "What is it worth? How a valuation engine works",
+            "description": "How automated valuation works: finding similar listings, adjusting for differences, weighted averages and checking the result, with an example.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg",
+            "datePublished": "2026-12-11",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "valuation, data analysis, machine learning",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "What is it worth? How a valuation engine works",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a class="lang" href="../silnik-wycen.html" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a>
+      </div>
+      <article>
+        <h1><mark>What is it worth? How a valuation engine works</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-12-11">11 December 2026</time> · valuation, data analysis, machine learning
+        </p>
+        <div class="bx">
+          <p>
+            “What is it worth?” sounds like a question about one number. With automated valuation it soon
+            turns out that three others matter more: what it is based on, how sure we are and what would
+            change the result.
+          </p>
+          <p>
+            Valuations are part of my job. Here I describe general principles only, and the example with flats
+            and all the numbers are made up.
+          </p>
+          <h2>Step 1: find similar ones</h2>
+          <p>
+            The simplest way is to check what similar things cost. For a flat, location, size, floor and
+            condition matter. The difficulty lies in the word “similar”. Criteria that are too strict leave
+            two listings, and ones that are too loose put a studio and a penthouse in the same bag.
+          </p>
+          <p>
+            Going step by step works well: first look for very similar ones, and if there are too few, relax
+            the criteria one at a time and remember that the result is less certain.
+          </p>
+          <h2>Step 2: adjust for differences</h2>
+          <p>
+            An identical listing almost never turns up, so each price has to be converted into “what it would
+            cost if it were like ours”. The listed flat is bigger? Subtract. It needs renovating and ours does
+            not? Add.
+          </p>
+          <p>
+            The size of the adjustments can be set by rules or worked out from data, for example with a
+            machine learning model. Rules are easier to explain, a model is better at picking up
+            relationships. A combination of both often works best.
+          </p>
+          <h2>Step 3: do not use a plain average</h2>
+          <p>
+            Say three listings are left after adjustments: 510, 540 and 620 thousand. The first is very
+            similar to ours, the last only slightly.
+          </p>
+          <pre><code>plain average:                      557 thousand
+weighted average (0.9 / 0.6 / 0.3): 538 thousand</code></pre>
+          <p>
+            An average weighted by similarity listens more to the listings that really say something about our
+            flat.
+          </p>
+          <h2>But data comes first</h2>
+          <p>The formula is the easy part. The quality of a valuation depends on what goes into it:</p>
+          <ul>
+            <li>
+              <strong>An asking price is not a sale price.</strong> It is what the seller wants, not what
+              somebody paid.
+            </li>
+            <li>
+              <strong>Sources describe the same thing differently.</strong> Before you compare listings,
+              names, units and categories have to be
+              <a href="data-collection-and-scraping.html">brought to a common form</a>.
+            </li>
+            <li>
+              <strong>One mistake spoils the result.</strong> A listing with a missing zero can shift the
+              average more than all the adjustments together.
+            </li>
+            <li><strong>Data ages.</strong> A listing from a year ago describes the market of a year ago.</li>
+          </ul>
+          <h2>When to say “I don’t know”</h2>
+          <p>
+            If there are only two similar listings and one costs half as much as the other, you will get an
+            average, it just won’t mean anything. A good engine rejects such a result or clearly marks it as
+            uncertain. This is hard, because the user wants a number. But a wrong number costs them more than
+            no number.
+          </p>
+          <h2>How to check that it works</h2>
+          <p>
+            The most honest way is to go back in time: value something using the data available on that day
+            and compare the result with what happened later. You have to make sure no later information leaks
+            into the calculation, or the results will be beautiful and untrue.
+          </p>
+          <p>
+            It is also worth checking regularly. The market changes, and an engine that was accurate a year
+            ago will not notice by itself that it no longer is.
+          </p>
+          <h2>A number with reasons</h2>
+          <p>
+            In the end somebody will ask: “where does this figure come from?”. So next to the result it is
+            worth showing the listings behind it and each adjustment separately. Then you can agree with the
+            valuation, challenge it or find a mistake in it. A bare number you can only believe or not.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="data-collection-and-scraping.html"
+          ><b>Getting data is easy. Having it tomorrow is hard</b
+          ><span
+            >Sources change, each one names the same thing differently, and a script can break in silence.
+            What begins after the first successful download.</span
+          ></a
+        ><a href="data-analysis-in-sport.html"
+          ><b>How data analysis changed sport, and then outdid itself</b
+          ><span
+            >The three-pointer was supposed to be the best shot in basketball. The data said so, everyone
+            listened, and the edge disappeared.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>

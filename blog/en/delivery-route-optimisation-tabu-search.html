@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delivery route optimisation: Tabu Search in C++ | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="How to plan delivery routes with time windows (CVRPTW): a greedy start, Tabu Search for improvements and ideas for a better result."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/trasy-dostaw-tabu-search.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"
+    />
+    <meta property="og:title" content="Planning delivery routes when every customer has their own hours" />
+    <meta
+      property="og:description"
+      content="How to plan delivery routes with time windows (CVRPTW): a greedy start, Tabu Search for improvements and ideas for a better result."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg" />
+    <meta property="article:published_time" content="2026-11-12" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Planning delivery routes when every customer has their own hours",
+            "description": "How to plan delivery routes with time windows (CVRPTW): a greedy start, Tabu Search for improvements and ideas for a better result.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg",
+            "datePublished": "2026-11-12",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "C++, Tabu Search, optimisation",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Planning delivery routes when every customer has their own hours",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a
+          class="lang"
+          href="../trasy-dostaw-tabu-search.html"
+          hreflang="pl"
+          lang="pl"
+          aria-label="Wersja polska"
+          >PL</a
+        >
+      </div>
+      <article>
+        <h1><mark>Planning delivery routes when every customer has their own hours</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-11-12">12 November 2026</time> · C++, Tabu Search, optimisation
+        </p>
+        <div class="bx">
+          <img
+            src="../../img/cvrptw.svg"
+            alt="Diagram of five delivery routes starting from one depot"
+            width="800"
+            height="500"
+          />
+          <p>
+            You have a depot, a fleet of trucks and a list of customers. Each customer expects a certain
+            amount of goods and accepts deliveries only within their own hours. A truck has limited capacity
+            and must be back before the depot closes. Which way should each of them go?
+          </p>
+          <p>
+            This is the vehicle routing problem with time windows (CVRPTW). Checking every option is out of
+            the question, as there are too many even with a few dozen customers. In this university project we
+            looked for very good solutions rather than provably optimal ones.
+          </p>
+          <h2>First, anything that works</h2>
+          <p>
+            The starting point is a greedy algorithm. A truck always picks the customer it can finish serving
+            soonest, counting the drive, any wait for the window to open and the unloading. When nobody else
+            fits, the next truck sets off.
+          </p>
+          <p>
+            The cost of a solution is the total time of all routes, waiting included. A customer who is close
+            by but opens in three hours is therefore not a good choice.
+          </p>
+          <pre><code>start = max(previous_start + unloading + drive, window_opens)</code></pre>
+          <h2>Then, improvements</h2>
+          <p>
+            In each iteration the program picks a random customer 60 times, takes them off their route and
+            looks for the best place for them in the other trucks. Every place is checked against capacity,
+            time windows and the return to the depot. If that was the only customer on the route, the truck
+            disappears.
+          </p>
+          <p>
+            If only improvements were accepted, the algorithm would soon get stuck: no single move helps, even
+            though a better solution exists. Tabu Search moves on to the best neighbour even when it is worse
+            than the current solution.
+          </p>
+          <p>
+            To avoid going in circles, it remembers about 30 recent solutions and does not return to them. The
+            best result so far is kept separately, so a detour through worse territory does no harm. The whole
+            run takes just under three minutes.
+          </p>
+          <h2>The result, and what I would change</h2>
+          <p>
+            The Tabu Search variant beat the best result at Poznań University of Technology for selected test
+            instances. Today I would change two things:
+          </p>
+          <ul>
+            <li>
+              The tabu list stores whole solutions and compares them customer by customer. It is cheaper to
+              remember just the moves, such as “customer 17 left route 3”.
+            </li>
+            <li>
+              The only move is transferring a customer to another truck. Swapping two customers and reversing
+              part of a route would give more ways out of a dead end.
+            </li>
+          </ul>
+          <p>
+            <a href="https://github.com/bartosz-kozlowski/OK_CVRPTW" target="_blank" rel="noopener"
+              >Code on GitHub</a
+            >
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="game-server-epoll.html"
+          ><b>One thread, many players: a Hangman server on epoll</b
+          ><span>How to serve every player and run the round timer without a single extra thread.</span></a
+        ><a href="how-valuation-engine-works.html"
+          ><b>What is it worth? How a valuation engine works</b
+          ><span
+            >Similar listings, adjustments and a weighted average. Why a good valuation is not one number but
+            a number with reasons.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>

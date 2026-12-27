@@ -1,9 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://bartosz-kozlowski.github.io/bk-portfolio/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/agronote-zamiast-zeszytu.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/agronote-zamiast-zeszytu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/agronote-zamiast-zeszytu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/vibe-coding.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/vibe-coding.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/vibe-coding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/vibe-coding.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/vibe-coding.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/vibe-coding.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/vibe-coding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/vibe-coding.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/trasy-dostaw-tabu-search.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/trasy-dostaw-tabu-search.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/trasy-dostaw-tabu-search.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/delivery-route-optimisation-tabu-search.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/serwer-gry-epoll.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/serwer-gry-epoll.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/serwer-gry-epoll.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

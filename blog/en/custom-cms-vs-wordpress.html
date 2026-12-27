@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom CMS or WordPress? How to choose | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="When a custom CMS makes sense and when WordPress is the better choice. Benefits, costs and risks, using a Laravel panel as an example."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"
+    />
+    <meta property="og:title" content="Why a custom CMS is great (and when it is not)" />
+    <meta
+      property="og:description"
+      content="When a custom CMS makes sense and when WordPress is the better choice. Benefits, costs and risks, using a Laravel panel as an example."
+    />
+    <meta
+      property="og:image"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/img/agriculture-strony.jpg"
+    />
+    <meta property="article:published_time" content="2026-12-27" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Why a custom CMS is great (and when it is not)",
+            "description": "When a custom CMS makes sense and when WordPress is the better choice. Benefits, costs and risks, using a Laravel panel as an example.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/agriculture-strony.jpg",
+            "datePublished": "2026-12-27",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "PHP, Laravel, CMS",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Why a custom CMS is great (and when it is not)",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a class="lang" href="../wlasny-cms.html" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a>
+      </div>
+      <article>
+        <h1><mark>Why a custom CMS is great (and when it is not)</mark></h1>
+        <p class="post-meta"><time datetime="2026-12-27">27 December 2026</time> · PHP, Laravel, CMS</p>
+        <div class="bx">
+          <img
+            src="../../img/agriculture-strony.jpg"
+            alt="AgriCulture CMS panel with a list of pages"
+            width="1600"
+            height="1000"
+          />
+          <p>
+            When asked “why write your own CMS when there is WordPress?”, my usual answer is: mostly, don’t.
+            But there are websites where a custom panel wins. I will show it on AgriCulture CMS, which two of
+            us built at university for a farm’s website.
+          </p>
+          <h2>The panel speaks the editor’s language</h2>
+          <p>
+            An off-the-shelf system has to suit everyone, so it has settings for everyone. A custom one has
+            only what this website has: services, team, testimonials, blog, menu and footer. Pages are put
+            together from a dozen or so ready-made blocks, so the editor changes the content while the look
+            stays consistent.
+          </p>
+          <h2>Languages from day one, not from a plugin</h2>
+          <p>
+            Every piece of content has its own translation and its own address in each language. A separate
+            view shows all the texts of a given language and what is still missing. A plugin can be set up
+            that way too, but here translations are part of the data model, not a layer on top.
+          </p>
+          <h2>Little things that happen by themselves</h2>
+          <ul>
+            <li>
+              <strong>Photos:</strong> the editor uploads a file straight from a phone, and the system rotates
+              it, scales it down to at most 1920 pixels wide and saves it as WebP.
+            </li>
+            <li>
+              <strong>New accounts:</strong> instead of a password by e-mail, the editor gets a link to set
+              one. It works once and expires after a day.
+            </li>
+            <li><strong>History:</strong> changes go to a log, so it is clear who changed what.</li>
+          </ul>
+          <h2>Honestly: what it costs</h2>
+          <p>
+            With a custom CMS nobody does the updates for you. Login, permissions, file uploads and backups
+            are on your side, and a mistake in any of them hurts. That is why we did not write everything from
+            scratch: Laravel is the foundation, AdminLTE provides the look of the panel, and more than 100
+            automated tests keep watch.
+          </p>
+          <p>
+            There is also the question of what happens when the author disappears. A popular framework, tests
+            and documentation let somebody else take over. Without them, a custom CMS is a risk.
+          </p>
+          <h2>Which one to choose</h2>
+          <p>
+            <strong>Take a ready-made system</strong> when you need a blog, a simple company page or a typical
+            shop, and a quick start and small budget matter.
+          </p>
+          <p>
+            <strong>Consider a custom one</strong> when your content has an unusual structure, the website has
+            to connect to your own systems, or the team fights every day with a panel that does too much.
+          </p>
+          <p>
+            A custom CMS is great when it <a href="what-to-automate.html">makes somebody’s work simpler</a>.
+            If the only reason is that it is fun to write, that is a good reason too, but for an after-hours
+            project.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="vibe-coding.html"
+          ><b>Vibe coding: a prototype in a weekend, but what about Monday?</b
+          ><span
+            >AI will write a working app even if you cannot code. What it really speeds up, and where the hard
+            part begins.</span
+          ></a
+        ><a href="what-to-automate.html"
+          ><b>What is worth automating, and what is better left alone</b
+          ><span
+            >A quarter of an hour a day is 55 hours a year. How to find the tasks in a company that are really
+            worth handing over to a computer.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>

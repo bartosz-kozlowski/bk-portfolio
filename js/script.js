@@ -87,6 +87,7 @@ function paint() {
   $$('[data-exp]').forEach((e) => (e.innerHTML = expPart(e.dataset.exp)));
   document.documentElement.lang = lang;
   $$('[data-t]').forEach((e) => (e.textContent = t(e.dataset.t)));
+  $$('[data-url]').forEach((e) => (e.href = t(e.dataset.url)));
   $$('form[data-form]').forEach((f) => {
     f.action = 'https://formspree.io/f/xvgqagbd';
     f.method = 'POST';

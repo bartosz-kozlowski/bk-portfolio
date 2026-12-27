@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analiza danych w sporcie: NBA i piłka nożna | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="Jak analiza danych zmieniła rzuty za trzy w NBA, dlaczego przewaga zniknęła i skąd biorą się dane o pozycjach piłkarzy. Z linkami do badań."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-analysis-in-sport.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html"
+    />
+    <meta property="og:title" content="Jak analiza danych zmieniła sport, a potem sama się przeliczyła" />
+    <meta
+      property="og:description"
+      content="Jak analiza danych zmieniła rzuty za trzy w NBA, dlaczego przewaga zniknęła i skąd biorą się dane o pozycjach piłkarzy. Z linkami do badań."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/playerb.png" />
+    <meta property="article:published_time" content="2026-11-19" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Jak analiza danych zmieniła sport, a potem sama się przeliczyła",
+            "description": "Jak analiza danych zmieniła rzuty za trzy w NBA, dlaczego przewaga zniknęła i skąd biorą się dane o pozycjach piłkarzy. Z linkami do badań.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/playerb.png",
+            "datePublished": "2026-11-19",
+            "dateModified": "2026-12-28",
+            "inLanguage": "pl",
+            "keywords": "analiza danych, sport, computer vision",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Jak analiza danych zmieniła sport, a potem sama się przeliczyła",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/analiza-danych-w-sporcie.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../index.html#blog">Bartosz Kozłowski</a
+        ><a
+          class="lang"
+          href="en/data-analysis-in-sport.html"
+          hreflang="en"
+          lang="en"
+          aria-label="English version"
+          >EN</a
+        >
+      </div>
+      <article>
+        <h1><mark>Jak analiza danych zmieniła sport, a potem sama się przeliczyła</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-11-19">19 listopada 2026</time> · analiza danych, sport, computer vision
+        </p>
+        <div class="bx">
+          <img
+            src="../img/playerb.png"
+            alt="Analiza meczu w MatchVision: wykryci zawodnicy i mapa taktyczna 2D"
+            width="1919"
+            height="1079"
+          />
+          <p>
+            W sezonie 2010/11 rzuty za trzy stanowiły 22,2% rzutów w NBA. Dziesięć lat później było to już
+            39,2%. Kosz wisi na tej samej wysokości, a gra wygląda inaczej, bo ktoś policzył, co się opłaca.
+          </p>
+          <h2>Prosta matematyka</h2>
+          <p>
+            Liczy się nie to, jak często trafiasz, ale ile punktów daje średnio jedna próba. Trafienie 36%
+            rzutów za trzy daje tyle samo, co trafienie 54% rzutów za dwa. Kto spojrzy tylko na skuteczność,
+            uzna pierwszego zawodnika za słabszego, choć obaj dają drużynie tyle samo.
+          </p>
+          <pre><code>wartość rzutu = skuteczność × liczba punktów</code></pre>
+          <h2>A potem przewaga zniknęła</h2>
+          <p>
+            Shane Sanders i Justin Ehrlich z Syracuse University sprawdzili, czy to nadal działa.
+            <a
+              href="https://news.syr.edu/2024/02/09/deflation-study-shows-nba-3-point-shot-has-lost-its-value/"
+              target="_blank"
+              rel="noopener"
+              >Uczelnia opisała ich badanie w lutym 2024 roku</a
+            >. Wyszło im, że od sezonu 2017/18 przeciętny rzut za trzy jest wart mniej niż przeciętny rzut za
+            dwa.
+          </p>
+          <p>
+            W sezonie 2022/23 było to 1,083 punktu wobec 1,096. Po doliczeniu rzutów wolnych po faulach
+            różnica rośnie: 1,094 wobec 1,181.
+          </p>
+          <p>
+            Autorzy nie twierdzą, że Stephen Curry ma przestać rzucać z dystansu. Ich zdaniem rzadziej powinni
+            to robić przeciętni strzelcy. Warto też pamiętać, że to wstępna wersja pracy naukowej, a nie
+            artykuł po recenzji.
+          </p>
+          <p>
+            Dla mnie to najciekawsza lekcja z całej historii. Wniosek z danych był dobry, ale gdy wszyscy
+            zaczęli z niego korzystać, zmieniła się sama gra. Analizę trzeba powtarzać, bo opisuje świat
+            sprzed decyzji, które na jej podstawie podjęto.
+          </p>
+          <h2>W piłce nożnej jest trudniej</h2>
+          <p>
+            W koszykówce punktów jest dużo, w piłce nożnej pada kilka goli, więc sam wynik niewiele mówi.
+            <a href="pozyskiwanie-danych.html">Potrzebne są dane</a> o tym, co działo się pomiędzy: podaniach,
+            strzałach i ustawieniu zawodników.
+          </p>
+          <p>
+            W
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7919358" target="_blank" rel="noopener"
+              >ankiecie opublikowanej w 2021 roku</a
+            >
+            zapytano o to 145 trenerów, analityków, skautów i dyrektorów z 42 krajów. 83% korzystało z danych
+            o zdarzeniach, takich jak strzały i podania, a tylko 52% z danych o pozycjach zawodników. Nowsze
+            wskaźniki oparte na pozycjach oceniano jako mniej przydatne.
+          </p>
+          <h2>Skąd wziąć pozycje zawodników</h2>
+          <p>
+            Tym zajmował się MatchVision, projekt zespołowy, przy którym pracowałem. System bierze nagranie
+            meczu, wykrywa zawodników i piłkę, śledzi ich i przenosi na mapę boiska 2D. Moją częścią było
+            między innymi rozpoznawanie, kto gra w której drużynie, oraz interaktywna mapa taktyczna.
+          </p>
+          <p>
+            Podział na drużyny działa bez wcześniejszego uczenia na konkretnych strojach i na pięciu meczach
+            testowych miał 96,2% dokładności. To dużo, ale oznacza też, że kilka przypisań na sto jest
+            błędnych. Trener powinien o tym wiedzieć, zanim wyciągnie wnioski z mapy.
+          </p>
+          <h2>Nie tylko sport</h2>
+          <p>
+            To samo dotyczy firm. Dobra analiza mówi, co opłacało się do tej pory. Żeby dalej pomagała, trzeba
+            co jakiś czas sprawdzić, czy świat się przez nią nie zmienił.
+          </p>
+          <h2>Źródła</h2>
+          <ul>
+            <li>
+              <a
+                href="https://news.syr.edu/2024/02/09/deflation-study-shows-nba-3-point-shot-has-lost-its-value/"
+                target="_blank"
+                rel="noopener"
+                >Deflation: Study Shows NBA 3-Point Shot Has Lost Its Value</a
+              >, Syracuse University, 2024.
+            </li>
+            <li>
+              M. Herold, M. Kempe, P. Bauer, T. Meyer,
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7919358" target="_blank" rel="noopener"
+                >Attacking Key Performance Indicators in Soccer</a
+              >, Journal of Sports Science and Medicine, 2021.
+            </li>
+          </ul>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Masz podobny problem do rozwiązania?</strong></p>
+        <a href="../index.html#contact">Napisz do mnie</a>
+      </div>
+      <h2><mark>Czytaj dalej</mark></h2>
+      <div class="bl">
+        <a href="silnik-wycen.html"
+          ><b>Ile to jest warte? Jak działa silnik wycen</b
+          ><span
+            >Podobne oferty, korekty i średnia ważona. Dlaczego dobra wycena to nie jedna liczba, tylko liczba
+            z uzasadnieniem.</span
+          ></a
+        ><a href="pozyskiwanie-danych.html"
+          ><b>Zdobyć dane jest łatwo. Trudno mieć je też jutro</b
+          ><span
+            >Źródła się zmieniają, każde nazywa to samo inaczej, a skrypt potrafi zepsuć się po cichu. O tym,
+            co zaczyna się po pierwszym udanym pobraniu.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../js/blog.js"></script>
+  </body>
+</html>

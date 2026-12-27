@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automatyczna wycena: jak działa silnik wycen | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="Jak działa automatyczna wycena: dobór podobnych ofert, korekty różnic, średnia ważona i sprawdzanie wyniku. Prosty przykład z liczbami."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link rel="canonical" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html" />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/how-valuation-engine-works.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html"
+    />
+    <meta property="og:title" content="Ile to jest warte? Jak działa silnik wycen" />
+    <meta
+      property="og:description"
+      content="Jak działa automatyczna wycena: dobór podobnych ofert, korekty różnic, średnia ważona i sprawdzanie wyniku. Prosty przykład z liczbami."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Ile to jest warte? Jak działa silnik wycen",
+            "description": "Jak działa automatyczna wycena: dobór podobnych ofert, korekty różnic, średnia ważona i sprawdzanie wyniku. Prosty przykład z liczbami.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg",
+            "datePublished": "2026-12-11",
+            "dateModified": "2026-12-28",
+            "inLanguage": "pl",
+            "keywords": "wyceny, analiza danych, machine learning",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Ile to jest warte? Jak działa silnik wycen",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/silnik-wycen.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../index.html#blog">Bartosz Kozłowski</a
+        ><a
+          class="lang"
+          href="en/how-valuation-engine-works.html"
+          hreflang="en"
+          lang="en"
+          aria-label="English version"
+          >EN</a
+        >
+      </div>
+      <article>
+        <h1><mark>Ile to jest warte? Jak działa silnik wycen</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-12-11">11 grudnia 2026</time> · wyceny, analiza danych, machine learning
+        </p>
+        <div class="bx">
+          <p>
+            „Ile to jest warte?” brzmi jak pytanie o jedną liczbę. Przy automatycznej wycenie szybko okazuje
+            się, że ważniejsze są trzy inne: na jakiej podstawie, jak bardzo jesteśmy pewni i co zmieniłoby
+            wynik.
+          </p>
+          <p>
+            W pracy zajmuję się między innymi wycenami. Tutaj opisuję ogólne zasady, a przykład z mieszkaniami
+            i wszystkie liczby są wymyślone.
+          </p>
+          <h2>Krok 1: znajdź podobne</h2>
+          <p>
+            Najprostszy sposób to sprawdzić, ile kosztują podobne rzeczy. Dla mieszkania liczą się
+            lokalizacja, metraż, piętro i stan. Trudność tkwi w słowie „podobne”. Zbyt ostre kryteria zostawią
+            dwie oferty, zbyt luźne wrzucą do jednego worka kawalerkę i apartament.
+          </p>
+          <p>
+            Dobrze działa stopniowanie: najpierw szukasz bardzo podobnych, a gdy jest ich za mało, luzujesz
+            kryteria po kolei i zapamiętujesz, że wynik jest mniej pewny.
+          </p>
+          <h2>Krok 2: skoryguj różnice</h2>
+          <p>
+            Idealnie taka sama oferta prawie nigdy się nie trafia, więc cenę każdej trzeba przeliczyć na „ile
+            kosztowałaby, gdyby była taka jak nasza”. Mieszkanie w ofercie jest większe? Odejmujemy. Wymaga
+            remontu, a nasze nie? Dodajemy.
+          </p>
+          <p>
+            Wielkość korekt można ustalić regułami albo policzyć z danych, na przykład modelem uczenia
+            maszynowego. Reguły łatwiej wytłumaczyć, model lepiej wychwytuje zależności. Często najlepiej
+            działa połączenie obu.
+          </p>
+          <h2>Krok 3: nie licz zwykłej średniej</h2>
+          <p>
+            Załóżmy, że po korektach zostały trzy oferty: 510, 540 i 620 tysięcy złotych. Pierwsza jest bardzo
+            podobna do naszej, ostatnia tylko trochę.
+          </p>
+          <pre><code>zwykła średnia:                   557 tys. zł
+średnia ważona (0,9 / 0,6 / 0,3): 538 tys. zł</code></pre>
+          <p>
+            Średnia ważona podobieństwem słucha bardziej tych ofert, które naprawdę coś mówią o naszym
+            mieszkaniu.
+          </p>
+          <h2>Najpierw jednak dane</h2>
+          <p>Wzór to łatwa część. O jakości wyceny decyduje to, co do niego wpada:</p>
+          <ul>
+            <li>
+              <strong>Cena z ogłoszenia to nie cena sprzedaży.</strong> Jest tym, czego chce sprzedający, a
+              nie tym, co ktoś zapłacił.
+            </li>
+            <li>
+              <strong>Źródła opisują to samo inaczej.</strong> Zanim porównasz oferty, trzeba
+              <a href="pozyskiwanie-danych.html"
+                >sprowadzić nazwy, jednostki i kategorie do wspólnej postaci</a
+              >.
+            </li>
+            <li>
+              <strong>Jedna pomyłka psuje wynik.</strong> Oferta z brakującym zerem potrafi przesunąć średnią
+              bardziej niż wszystkie korekty razem.
+            </li>
+            <li><strong>Dane się starzeją.</strong> Oferta sprzed roku opisuje rynek sprzed roku.</li>
+          </ul>
+          <h2>Kiedy powiedzieć „nie wiem”</h2>
+          <p>
+            Jeśli są tylko dwie podobne oferty, a jedna jest o połowę tańsza od drugiej, średnia wyjdzie,
+            tylko nic nie znaczy. Dobry silnik odrzuca taki wynik albo wyraźnie oznacza go jako niepewny. To
+            trudne, bo użytkownik chce liczby. Zła liczba kosztuje go jednak więcej niż jej brak.
+          </p>
+          <h2>Jak sprawdzić, czy działa</h2>
+          <p>
+            Najuczciwiej cofnąć się w czasie: wycenić coś na podstawie danych dostępnych w tamtym dniu i
+            porównać wynik z tym, co wydarzyło się później. Trzeba pilnować, żeby do obliczeń nie przeciekła
+            żadna późniejsza informacja, bo wtedy wyniki będą piękne i nieprawdziwe.
+          </p>
+          <p>
+            Warto też sprawdzać to regularnie. Rynek się zmienia, a silnik, który był dokładny rok temu, sam
+            nie zauważy, że już nie jest.
+          </p>
+          <h2>Liczba z uzasadnieniem</h2>
+          <p>
+            Na końcu ktoś zapyta: „skąd ta kwota?”. Dlatego obok wyniku warto pokazać oferty, na których się
+            opiera, i każdą korektę osobno. Wtedy można się z wyceną zgodzić, podważyć ją albo znaleźć w niej
+            błąd. Samej liczbie można tylko uwierzyć lub nie.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Masz podobny problem do rozwiązania?</strong></p>
+        <a href="../index.html#contact">Napisz do mnie</a>
+      </div>
+      <h2><mark>Czytaj dalej</mark></h2>
+      <div class="bl">
+        <a href="pozyskiwanie-danych.html"
+          ><b>Zdobyć dane jest łatwo. Trudno mieć je też jutro</b
+          ><span
+            >Źródła się zmieniają, każde nazywa to samo inaczej, a skrypt potrafi zepsuć się po cichu. O tym,
+            co zaczyna się po pierwszym udanym pobraniu.</span
+          ></a
+        ><a href="analiza-danych-w-sporcie.html"
+          ><b>Jak analiza danych zmieniła sport, a potem sama się przeliczyła</b
+          ><span
+            >Rzut za trzy miał być najlepszym wyborem w koszykówce. Dane to pokazały, wszyscy posłuchali i
+            przewaga zniknęła.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../js/blog.js"></script>
+  </body>
+</html>

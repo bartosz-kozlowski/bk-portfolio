@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A farm management app that beats a notebook | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="What a farm management app needs before a farmer gives up paper: fields on a map, treatment records, stock and invoices read from photos."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/agronote-zamiast-zeszytu.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"
+    />
+    <meta property="og:title" content="Building an app that has to beat a notebook" />
+    <meta
+      property="og:description"
+      content="What a farm management app needs before a farmer gives up paper: fields on a map, treatment records, stock and invoices read from photos."
+    />
+    <meta
+      property="og:image"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/img/agronote-mapa.jpg"
+    />
+    <meta property="article:published_time" content="2026-12-28" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Building an app that has to beat a notebook",
+            "description": "What a farm management app needs before a farmer gives up paper: fields on a map, treatment records, stock and invoices read from photos.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/agronote-mapa.jpg",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "AgroNote, React, Node.js, SQLite",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Building an app that has to beat a notebook",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/farm-app-vs-notebook.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a
+          class="lang"
+          href="../agronote-zamiast-zeszytu.html"
+          hreflang="pl"
+          lang="pl"
+          aria-label="Wersja polska"
+          >PL</a
+        >
+      </div>
+      <article>
+        <h1><mark>Building an app that has to beat a notebook</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-12-28">28 December 2026</time> · AgroNote, React, Node.js, SQLite
+        </p>
+        <div class="bx">
+          <img
+            src="../../img/agronote-mapa.jpg"
+            alt="Farm map in AgroNote: fields coloured by crop on an aerial photo"
+            width="1600"
+            height="1000"
+          />
+          <p>
+            The biggest competitor of a farm management program is not another program. It is a notebook.
+            Always at hand, no password, nothing to learn.
+          </p>
+          <p>
+            Two of us are building AgroNote, an app where a farmer keeps track of fields, treatments,
+            livestock, stock and invoices. With an app like this, one question is worth asking all the time:
+            is this more convenient than writing it down with a pen?
+          </p>
+          <h2>Start with a map, not a form</h2>
+          <p>
+            Typing in parcel numbers and areas is the worst possible start. So a parcel is added by clicking
+            on the map, and the program fetches its boundaries, number and area from the national register.
+            The farmer immediately sees their own field from above instead of an empty table.
+          </p>
+          <h2>Enter once, use several times</h2>
+          <p>
+            In a notebook, one spraying means several notes: what, where, how much is left in stock and when
+            harvesting is allowed. Here a single entry is enough and the rest follows from it:
+          </p>
+          <ul>
+            <li>the product used is taken off the stock,</li>
+            <li>the program works out when the crop can be harvested,</li>
+            <li>the treatment goes into a record that can be printed for an inspection.</li>
+          </ul>
+          <p>
+            This is the strongest argument against the notebook. Paper accepts any note but does nothing with
+            it afterwards.
+          </p>
+          <h2>Warn, don’t block</h2>
+          <p>
+            Among other things, the program checks the dose, the number of treatments, the weather and whether
+            the training certificate is valid. When something is off it says so, but it lets you save.
+          </p>
+          <p>
+            This is a deliberate decision. The farmer knows their field better than the program does, and the
+            treatment may already have happened. If the app refused to save it, the truth would go into the
+            notebook, and the program would be left with the version that passed the check.
+          </p>
+          <h2>A photo instead of retyping</h2>
+          <p>
+            An invoice can be photographed or loaded from a file. The program reads the number, date, seller
+            and items, and a person checks them before saving. Reading from a photo can be unreliable, so it
+            only fills in the form and never approves anything by itself.
+          </p>
+          <h2>Not just farming</h2>
+          <p>
+            In many small companies, that notebook is <a href="what-to-automate.html">an Excel sheet</a> or a
+            piece of paper on the desk. Before building a replacement, it is worth seeing what people like
+            about it. If the new program takes that convenience away, they will go back to the pen, even if it
+            has a hundred more features.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="what-to-automate.html"
+          ><b>What is worth automating, and what is better left alone</b
+          ><span
+            >A quarter of an hour a day is 55 hours a year. How to find the tasks in a company that are really
+            worth handing over to a computer.</span
+          ></a
+        ><a href="custom-cms-vs-wordpress.html"
+          ><b>Why a custom CMS is great (and when it is not)</b
+          ><span
+            >A panel with exactly what the editor needs and nothing else, using AgriCulture CMS as an
+            example.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>

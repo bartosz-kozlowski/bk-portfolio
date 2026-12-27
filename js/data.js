@@ -42,6 +42,42 @@ const DATA = {
       h1: 'Cześć!',
       h2: 'Tu Bartek Kozłowski',
       close: 'Zamknij',
+      blogHeading: 'Blog',
+      post1Title: 'Program, który ma wygrać z zeszytem',
+      post1Text:
+        'Zeszyt nie wymaga logowania, nie wiesza się i działa w oborze. Co musi umieć aplikacja dla rolnika, żeby ktoś chciał go odłożyć?',
+      post2Title: 'Dlaczego własny CMS jest spoko (i kiedy nie jest)',
+      post2Text:
+        'Panel, w którym jest dokładnie to, czego potrzebuje redaktor, i nic poza tym. Na przykładzie AgriCulture CMS.',
+      post3Title: 'Co warto zautomatyzować, a co lepiej zostawić w spokoju',
+      post3Text:
+        'Kwadrans dziennie to 55 godzin rocznie. Jak znaleźć w firmie zadania, które naprawdę opłaca się oddać komputerowi.',
+      post4Title: 'Ile to jest warte? Jak działa silnik wycen',
+      post4Text:
+        'Podobne oferty, korekty i średnia ważona. Dlaczego dobra wycena to nie jedna liczba, tylko liczba z uzasadnieniem.',
+      post5Title: 'Zdobyć dane jest łatwo. Trudno mieć je też jutro',
+      post5Text:
+        'Źródła się zmieniają, każde nazywa to samo inaczej, a skrypt potrafi zepsuć się po cichu. O tym, co zaczyna się po pierwszym udanym pobraniu.',
+      post6Title: 'Vibe coding: prototyp w weekend, a co w poniedziałek?',
+      post6Text:
+        'AI napisze działającą aplikację bez Twojej znajomości kodu. O tym, co przyspiesza naprawdę i gdzie zaczynają się schody.',
+      post7Title: 'Jak analiza danych zmieniła sport, a potem sama się przeliczyła',
+      post7Text:
+        'Rzut za trzy miał być najlepszym wyborem w koszykówce. Dane to pokazały, wszyscy posłuchali i przewaga zniknęła.',
+      post8Title: 'Jak ułożyć trasy dostaw, gdy każdy klient ma swoje godziny',
+      post8Text:
+        'Ciężarówki, okna czasowe i algorytm, który godzi się na gorsze rozwiązania, żeby dojść do lepszych.',
+      post9Title: 'Jeden wątek, wielu graczy: serwer Wisielca na epoll',
+      post9Text: 'Jak obsłużyć wszystkich graczy i odliczać czas rundy bez ani jednego dodatkowego wątku.',
+      post1Url: 'blog/agronote-zamiast-zeszytu.html',
+      post2Url: 'blog/wlasny-cms.html',
+      post3Url: 'blog/automatyzacja.html',
+      post4Url: 'blog/silnik-wycen.html',
+      post5Url: 'blog/pozyskiwanie-danych.html',
+      post6Url: 'blog/vibe-coding.html',
+      post7Url: 'blog/analiza-danych-w-sporcie.html',
+      post8Url: 'blog/trasy-dostaw-tabu-search.html',
+      post9Url: 'blog/serwer-gry-epoll.html',
     },
     en: {
       nav: {
@@ -85,6 +121,42 @@ const DATA = {
       h1: 'Hi!',
       h2: 'I’m Bartek Kozłowski',
       close: 'Close',
+      blogHeading: 'Blog',
+      post1Title: 'Building an app that has to beat a notebook',
+      post1Text:
+        'A notebook needs no login, never crashes and works in a barn. What does an app for farmers need before anyone will put it away?',
+      post2Title: 'Why a custom CMS is great (and when it is not)',
+      post2Text:
+        'A panel with exactly what the editor needs and nothing else, using AgriCulture CMS as an example.',
+      post3Title: 'What is worth automating, and what is better left alone',
+      post3Text:
+        'A quarter of an hour a day is 55 hours a year. How to find the tasks in a company that are really worth handing over to a computer.',
+      post4Title: 'What is it worth? How a valuation engine works',
+      post4Text:
+        'Similar listings, adjustments and a weighted average. Why a good valuation is not one number but a number with reasons.',
+      post5Title: 'Getting data is easy. Having it tomorrow is hard',
+      post5Text:
+        'Sources change, each one names the same thing differently, and a script can break in silence. What begins after the first successful download.',
+      post6Title: 'Vibe coding: a prototype in a weekend, but what about Monday?',
+      post6Text:
+        'AI will write a working app even if you cannot code. What it really speeds up, and where the hard part begins.',
+      post7Title: 'How data analysis changed sport, and then outdid itself',
+      post7Text:
+        'The three-pointer was supposed to be the best shot in basketball. The data said so, everyone listened, and the edge disappeared.',
+      post8Title: 'Planning delivery routes when every customer has their own hours',
+      post8Text:
+        'Trucks, time windows and an algorithm that accepts worse solutions in order to reach better ones.',
+      post9Title: 'One thread, many players: a Hangman server on epoll',
+      post9Text: 'How to serve every player and run the round timer without a single extra thread.',
+      post1Url: 'blog/en/farm-app-vs-notebook.html',
+      post2Url: 'blog/en/custom-cms-vs-wordpress.html',
+      post3Url: 'blog/en/what-to-automate.html',
+      post4Url: 'blog/en/how-valuation-engine-works.html',
+      post5Url: 'blog/en/data-collection-and-scraping.html',
+      post6Url: 'blog/en/vibe-coding.html',
+      post7Url: 'blog/en/data-analysis-in-sport.html',
+      post8Url: 'blog/en/delivery-route-optimisation-tabu-search.html',
+      post9Url: 'blog/en/game-server-epoll.html',
     },
   },
   EXP: [
@@ -278,8 +350,8 @@ const DATA = {
     },
   ],
   HOBBY: {
-    pl: 'Siłownia, piłka nożna, elektronika i nowe narzędzia AI.',
-    en: 'Gym, football, electronics and new AI tools.',
+    pl: 'Siłownia, piłka nożna, motoryzacja, elektronika i nowe narzędzia AI.',
+    en: 'Gym, football, cars, electronics and new AI tools.',
   },
   SKILLS: [
     {

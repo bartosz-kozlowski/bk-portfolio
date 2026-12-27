@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Własny CMS czy WordPress? Kiedy co wybrać | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="Kiedy własny CMS ma sens, a kiedy lepszy jest WordPress. Zalety, koszty i ryzyka na przykładzie panelu w Laravelu dla strony gospodarstwa."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link rel="canonical" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html" />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/custom-cms-vs-wordpress.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html" />
+    <meta property="og:title" content="Dlaczego własny CMS jest spoko (i kiedy nie jest)" />
+    <meta
+      property="og:description"
+      content="Kiedy własny CMS ma sens, a kiedy lepszy jest WordPress. Zalety, koszty i ryzyka na przykładzie panelu w Laravelu dla strony gospodarstwa."
+    />
+    <meta
+      property="og:image"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/img/agriculture-strony.jpg"
+    />
+    <meta property="article:published_time" content="2026-12-27" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Dlaczego własny CMS jest spoko (i kiedy nie jest)",
+            "description": "Kiedy własny CMS ma sens, a kiedy lepszy jest WordPress. Zalety, koszty i ryzyka na przykładzie panelu w Laravelu dla strony gospodarstwa.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/agriculture-strony.jpg",
+            "datePublished": "2026-12-27",
+            "dateModified": "2026-12-28",
+            "inLanguage": "pl",
+            "keywords": "PHP, Laravel, CMS",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Dlaczego własny CMS jest spoko (i kiedy nie jest)",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/wlasny-cms.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../index.html#blog">Bartosz Kozłowski</a
+        ><a
+          class="lang"
+          href="en/custom-cms-vs-wordpress.html"
+          hreflang="en"
+          lang="en"
+          aria-label="English version"
+          >EN</a
+        >
+      </div>
+      <article>
+        <h1><mark>Dlaczego własny CMS jest spoko (i kiedy nie jest)</mark></h1>
+        <p class="post-meta"><time datetime="2026-12-27">27 grudnia 2026</time> · PHP, Laravel, CMS</p>
+        <div class="bx">
+          <img
+            src="../img/agriculture-strony.jpg"
+            alt="Panel AgriCulture CMS z listą stron serwisu"
+            width="1600"
+            height="1000"
+          />
+          <p>
+            Na pytanie „po co pisać własny CMS, skoro jest WordPress?” najczęściej odpowiadam: zwykle po nic.
+            Są jednak strony, przy których własny panel wygrywa. Pokażę to na AgriCulture CMS, który
+            zrobiliśmy w dwie osoby na studiach dla strony gospodarstwa rolnego.
+          </p>
+          <h2>Panel mówi językiem redaktora</h2>
+          <p>
+            Gotowy system musi pasować do wszystkich, więc ma ustawienia dla wszystkich. We własnym jest tylko
+            to, co ta strona ma: usługi, zespół, opinie, blog, menu i stopka. Strony układa się z kilkunastu
+            gotowych bloków, więc redaktor zmienia treść, a wygląd zostaje spójny.
+          </p>
+          <h2>Języki od początku, a nie z wtyczki</h2>
+          <p>
+            Każda treść ma osobne tłumaczenia i osobny adres w każdym języku. Osobny widok pokazuje wszystkie
+            teksty danego języka i to, czego jeszcze brakuje. Wtyczka też da się tak ustawić, ale tu
+            tłumaczenia są częścią modelu danych, a nie nakładką.
+          </p>
+          <h2>Drobiazgi, które robią się same</h2>
+          <ul>
+            <li>
+              <strong>Zdjęcia:</strong> redaktor wrzuca plik prosto z telefonu, a system go obraca, zmniejsza
+              do najwyżej 1920 pikseli szerokości i zapisuje jako WebP.
+            </li>
+            <li>
+              <strong>Nowe konta:</strong> zamiast hasła w e-mailu przychodzi link do jego ustawienia. Działa
+              raz i wygasa po dobie.
+            </li>
+            <li><strong>Historia:</strong> zmiany trafiają do dziennika, więc wiadomo, kto i co zmienił.</li>
+          </ul>
+          <h2>Uczciwie: ile to kosztuje</h2>
+          <p>
+            We własnym CMS-ie nikt nie zrobi za Ciebie aktualizacji. Logowanie, uprawnienia, przesyłanie
+            plików i kopie zapasowe są po Twojej stronie, a błąd w każdym z tych miejsc boli. Dlatego nie
+            pisaliśmy wszystkiego od zera: podstawą jest Laravel, wygląd panelu daje AdminLTE, a całość
+            pilnuje ponad 100 automatycznych testów.
+          </p>
+          <p>
+            Jest też pytanie, co się stanie, gdy autor zniknie. Popularny framework, testy i dokumentacja
+            sprawiają, że projekt może przejąć ktoś inny. Bez nich własny CMS to ryzyko.
+          </p>
+          <h2>Kiedy co wybrać</h2>
+          <p>
+            <strong>Weź gotowy system</strong>, gdy potrzebujesz bloga, wizytówki albo typowego sklepu, liczy
+            się szybki start i mały budżet.
+          </p>
+          <p>
+            <strong>Pomyśl o własnym</strong>, gdy treści mają nietypową strukturę, strona ma łączyć się z
+            Twoimi systemami albo zespół codziennie walczy z panelem, który robi za dużo.
+          </p>
+          <p>
+            Własny CMS jest spoko wtedy, gdy <a href="automatyzacja.html">upraszcza komuś pracę</a>. Jeśli
+            jedynym powodem jest to, że fajnie się go pisze, to też dobry powód, ale na projekt po godzinach.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Masz podobny problem do rozwiązania?</strong></p>
+        <a href="../index.html#contact">Napisz do mnie</a>
+      </div>
+      <h2><mark>Czytaj dalej</mark></h2>
+      <div class="bl">
+        <a href="vibe-coding.html"
+          ><b>Vibe coding: prototyp w weekend, a co w poniedziałek?</b
+          ><span
+            >AI napisze działającą aplikację bez Twojej znajomości kodu. O tym, co przyspiesza naprawdę i
+            gdzie zaczynają się schody.</span
+          ></a
+        ><a href="automatyzacja.html"
+          ><b>Co warto zautomatyzować, a co lepiej zostawić w spokoju</b
+          ><span
+            >Kwadrans dziennie to 55 godzin rocznie. Jak znaleźć w firmie zadania, które naprawdę opłaca się
+            oddać komputerowi.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../js/blog.js"></script>
+  </body>
+</html>

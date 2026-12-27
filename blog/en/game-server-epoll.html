@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A C++ game server with epoll and one thread | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="How to write a network game server in C++ with epoll and TCP sockets: one thread, a round timer, message buffers and fair ties."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/serwer-gry-epoll.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"
+    />
+    <meta property="og:title" content="One thread, many players: a Hangman server on epoll" />
+    <meta
+      property="og:description"
+      content="How to write a network game server in C++ with epoll and TCP sockets: one thread, a round timer, message buffers and fair ties."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/wisielec.jpg" />
+    <meta property="article:published_time" content="2026-11-05" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "One thread, many players: a Hangman server on epoll",
+            "description": "How to write a network game server in C++ with epoll and TCP sockets: one thread, a round timer, message buffers and fair ties.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/wisielec.jpg",
+            "datePublished": "2026-11-05",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "C++, TCP, epoll, Qt",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "One thread, many players: a Hangman server on epoll",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/game-server-epoll.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a class="lang" href="../serwer-gry-epoll.html" hreflang="pl" lang="pl" aria-label="Wersja polska"
+          >PL</a
+        >
+      </div>
+      <article>
+        <h1><mark>One thread, many players: a Hangman server on epoll</mark></h1>
+        <p class="post-meta"><time datetime="2026-11-05">5 November 2026</time> · C++, TCP, epoll, Qt</p>
+        <div class="bx">
+          <img
+            src="../../img/wisielec.jpg"
+            alt="Hangman game window with the player list, phrase and timer"
+            width="1280"
+            height="800"
+          />
+          <p>
+            Hangman played over the network: everyone guesses the same phrase and sees the ranking and their
+            rivals’ hangmen live while the clock ticks. Two of us built it for a Computer Networks course. The
+            client is written in Qt and the server in C++ on BSD sockets.
+          </p>
+          <h2>Why not one thread per player</h2>
+          <p>
+            The simplest idea is a separate thread for each connection. But then the ranking, the phrase and
+            the time are shared and need locks. In this game almost every letter changes something that
+            everyone can see.
+          </p>
+          <p>
+            So the server runs in a single thread. The <code>epoll</code> mechanism tells it which connections
+            have something to read, and the server handles them one by one. Two letters are never processed at
+            the same time, so no locks are needed.
+          </p>
+          <h2>A clock in the same loop</h2>
+          <p>
+            A round lasts 90 seconds and every player gets the current time each second. A wait limit does
+            this without a separate thread: <code>epoll_wait</code> wakes up after a second at the latest,
+            even if nobody has sent anything.
+          </p>
+          <pre><code>lastTime += chrono::milliseconds(secondsToSubtract * 1000);</code></pre>
+          <p>
+            This line moves the reference point by whole seconds instead of setting it to “now”. Small delays
+            do not add up, and the clock does not start to lag.
+          </p>
+          <h2>TCP knows nothing about messages</h2>
+          <p>
+            TCP carries a stream of bytes. Two messages can arrive glued together, and one can arrive in two
+            pieces. The server therefore keeps a buffer for each player, appends whatever has arrived and cuts
+            out complete commands ending with a semicolon.
+          </p>
+          <h2>What if two people guess at once?</h2>
+          <p>
+            The first person to guess the phrase gets a bonus equal to its length, and the bonus halves for
+            those who follow. But the order could come down to who has the faster connection. Answers up to
+            half a second apart are therefore treated as simultaneous and earn the same bonus. After the first
+            correct guess, the others have 20 seconds at most.
+          </p>
+          <h2>What I would improve today</h2>
+          <ul>
+            <li>
+              When only part of a message can be sent, the server disconnects the player. It would be better
+              to keep the rest and send it once the connection is ready again.
+            </li>
+            <li>
+              A player’s buffer should disappear with them. The system reuses connection numbers, so a new
+              player may inherit leftovers from the previous one.
+            </li>
+          </ul>
+          <p>
+            <a href="https://github.com/bartosz-kozlowski/SK2-Wisielec" target="_blank" rel="noopener"
+              >Code on GitHub</a
+            >
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="delivery-route-optimisation-tabu-search.html"
+          ><b>Planning delivery routes when every customer has their own hours</b
+          ><span
+            >Trucks, time windows and an algorithm that accepts worse solutions in order to reach better
+            ones.</span
+          ></a
+        ><a href="vibe-coding.html"
+          ><b>Vibe coding: a prototype in a weekend, but what about Monday?</b
+          ><span
+            >AI will write a working app even if you cannot code. What it really speeds up, and where the hard
+            part begins.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>

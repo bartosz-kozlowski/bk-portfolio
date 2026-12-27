@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automatyzacja procesów w firmie: od czego zacząć | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="Które zadania w firmie warto zautomatyzować, jak policzyć opłacalność i kiedy wystarczy skrypt zamiast AI. Praktyczny przewodnik z przykładami."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link rel="canonical" href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html" />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/what-to-automate.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html"
+    />
+    <meta property="og:title" content="Co warto zautomatyzować, a co lepiej zostawić w spokoju" />
+    <meta
+      property="og:description"
+      content="Które zadania w firmie warto zautomatyzować, jak policzyć opłacalność i kiedy wystarczy skrypt zamiast AI. Praktyczny przewodnik z przykładami."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg" />
+    <meta property="article:published_time" content="2026-12-18" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Co warto zautomatyzować, a co lepiej zostawić w spokoju",
+            "description": "Które zadania w firmie warto zautomatyzować, jak policzyć opłacalność i kiedy wystarczy skrypt zamiast AI. Praktyczny przewodnik z przykładami.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg",
+            "datePublished": "2026-12-18",
+            "dateModified": "2026-12-28",
+            "inLanguage": "pl",
+            "keywords": "automatyzacja, AI, procesy",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Co warto zautomatyzować, a co lepiej zostawić w spokoju",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/automatyzacja.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../index.html#blog">Bartosz Kozłowski</a
+        ><a class="lang" href="en/what-to-automate.html" hreflang="en" lang="en" aria-label="English version"
+          >EN</a
+        >
+      </div>
+      <article>
+        <h1><mark>Co warto zautomatyzować, a co lepiej zostawić w spokoju</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-12-18">18 grudnia 2026</time> · automatyzacja, AI, procesy
+        </p>
+        <div class="bx">
+          <p>
+            Ktoś codziennie rano pobiera plik, kopiuje z niego kilka kolumn do arkusza i wysyła dalej. Trwa to
+            kwadrans, więc nikt nie robi z tego sprawy. W skali roku to jednak 55 godzin, czyli prawie półtora
+            tygodnia pracy jednej osoby na kopiowanie i wklejanie.
+          </p>
+          <pre><code>15 minut × 220 dni roboczych = 55 godzin rocznie</code></pre>
+          <h2>Po czym poznać dobrego kandydata</h2>
+          <ul>
+            <li><strong>Powtarza się często</strong> i za każdym razem wygląda podobnie.</li>
+            <li>
+              <strong>Da się go opisać regułami.</strong> Jeśli potrafisz wytłumaczyć zadanie nowej osobie na
+              jednej kartce, komputer też sobie poradzi.
+            </li>
+            <li>
+              <strong>Łatwo w nim o pomyłkę.</strong> Przepisywanie liczb po południu to przepis na literówkę.
+            </li>
+            <li>
+              <strong>Ktoś na niego czeka.</strong> Raport gotowy o siódmej rano jest wart więcej niż ten sam
+              raport w południe.
+            </li>
+          </ul>
+          <p>
+            Typowe przykłady to cykliczne raporty,
+            <a href="pozyskiwanie-danych.html">przenoszenie danych między systemami</a>, odbieranie
+            załączników z poczty i przypomnienia o terminach. Sam robiłem między innymi cotygodniowe raporty,
+            które same wysyłają się e-mailem.
+          </p>
+          <h2>Policz, zanim zaczniesz</h2>
+          <p>
+            Załóżmy, że zautomatyzowanie tamtego kwadransa zajmie 16 godzin, a doglądanie go godzinę
+            miesięcznie. W pierwszym roku wydasz więc 28 godzin i oszczędzisz 55. Opłaca się, a w kolejnych
+            latach jeszcze bardziej.
+          </p>
+          <p>
+            To samo rozwiązanie dla zadania, które zajmuje dziesięć minut raz w miesiącu, oszczędzi dwie
+            godziny rocznie. Tu lepsza jest dobra instrukcja.
+          </p>
+          <h2>Najpierw uprość, potem automatyzuj</h2>
+          <p>
+            Zanim powstanie pierwsza linijka kodu, warto zapytać, po co to zadanie w ogóle istnieje. Zdarza
+            się raport, którego nikt już nie czyta, albo krok dodany kiedyś z powodu systemu, którego dawno
+            nie ma. Automatyzacja bałaganu daje ten sam bałagan, tylko szybciej.
+          </p>
+          <h2>Gdzie pomaga AI, a gdzie wystarczy skrypt</h2>
+          <p>
+            Jeśli dane mają stały układ, zwykły skrypt jest tańszy, szybszy i za każdym razem daje ten sam
+            wynik. AI przydaje się tam, gdzie wejście jest nieuporządkowane: treść maila, opis pisany dowolnym
+            tekstem, dokumenty, z których każdy wygląda inaczej.
+          </p>
+          <p>
+            Dobrze działa podział ról. Model językowy odczytuje dane z tekstu, zwykły kod sprawdza, czy mają
+            sens, a przypadki wątpliwe trafiają do człowieka.
+          </p>
+          <h2>Zostaw człowiekowi decyzje</h2>
+          <p>
+            Nie wszystko powinno dziać się samo. Przygotowanie przelewu albo odpowiedzi do klienta można
+            zautomatyzować, ale zatwierdzenie lepiej zostawić osobie. Najwięcej czasu zajmuje zwykle
+            przygotowanie, a najdroższe są błędy w ostatnim kroku.
+          </p>
+          <h2>Automat, o którym się zapomina</h2>
+          <p>
+            Dobra automatyzacja jest niewidoczna, i to jest też jej słabość. Gdy przestanie działać, nikt nie
+            zauważy, bo wszyscy odzwyczaili się od pilnowania. Dlatego każda powinna mieć trzy rzeczy:
+          </p>
+          <ul>
+            <li>powiadomienie, gdy coś się nie uda, ale też gdy nie uruchomi się wcale,</li>
+            <li>historię, z której widać, co i kiedy zrobiła,</li>
+            <li>krótki opis, jak wykonać to zadanie ręcznie, gdy trzeba.</li>
+          </ul>
+          <h2>Od czego zacząć</h2>
+          <p>
+            Przez tydzień zapisuj zadania, które robisz „na pamięć”, i czas, jaki zajmują. Potem wybierz
+            jedno: częste, nudne i mało ryzykowne. Mały automat, który działa od przyszłego tygodnia, da
+            więcej niż wielki plan automatyzacji całej firmy.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Masz podobny problem do rozwiązania?</strong></p>
+        <a href="../index.html#contact">Napisz do mnie</a>
+      </div>
+      <h2><mark>Czytaj dalej</mark></h2>
+      <div class="bl">
+        <a href="pozyskiwanie-danych.html"
+          ><b>Zdobyć dane jest łatwo. Trudno mieć je też jutro</b
+          ><span
+            >Źródła się zmieniają, każde nazywa to samo inaczej, a skrypt potrafi zepsuć się po cichu. O tym,
+            co zaczyna się po pierwszym udanym pobraniu.</span
+          ></a
+        ><a href="vibe-coding.html"
+          ><b>Vibe coding: prototyp w weekend, a co w poniedziałek?</b
+          ><span
+            >AI napisze działającą aplikację bez Twojej znajomości kodu. O tym, co przyspiesza naprawdę i
+            gdzie zaczynają się schody.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../js/blog.js"></script>
+  </body>
+</html>

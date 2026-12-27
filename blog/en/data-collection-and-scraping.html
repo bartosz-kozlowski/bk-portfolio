@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web scraping and data collection: the hard part | Bartosz Kozłowski</title>
+    <meta
+      name="description"
+      content="Collecting data from many sources: normalisation, scraping websites that keep changing, alerts and a plan for failures. What to plan first."
+    />
+    <meta name="author" content="Bartosz Kozłowski" />
+    <link
+      rel="canonical"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/pozyskiwanie-danych.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"
+    />
+    <meta property="og:title" content="Getting data is easy. Having it tomorrow is hard" />
+    <meta
+      property="og:description"
+      content="Collecting data from many sources: normalisation, scraping websites that keep changing, alerts and a plan for failures. What to plan first."
+    />
+    <meta property="og:image" content="https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg" />
+    <meta property="article:published_time" content="2026-12-04" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Getting data is easy. Having it tomorrow is hard",
+            "description": "Collecting data from many sources: normalisation, scraping websites that keep changing, alerts and a plan for failures. What to plan first.",
+            "image": "https://bartosz-kozlowski.github.io/bk-portfolio/img/portret.jpg",
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-28",
+            "inLanguage": "en",
+            "keywords": "data, scraping, integrations",
+            "url": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html",
+            "mainEntityOfPage": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html",
+            "author": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "name": "Bartosz Kozłowski",
+              "url": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Bartosz Kozłowski",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Getting data is easy. Having it tomorrow is hard",
+                "item": "https://bartosz-kozlowski.github.io/bk-portfolio/blog/en/data-collection-and-scraping.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#a3195b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <main class="post">
+      <div class="post-bar">
+        <a href="../../index.html#blog">Bartosz Kozłowski</a
+        ><a class="lang" href="../pozyskiwanie-danych.html" hreflang="pl" lang="pl" aria-label="Wersja polska"
+          >PL</a
+        >
+      </div>
+      <article>
+        <h1><mark>Getting data is easy. Having it tomorrow is hard</mark></h1>
+        <p class="post-meta">
+          <time datetime="2026-12-04">4 December 2026</time> · data, scraping, integrations
+        </p>
+        <div class="bx">
+          <p>
+            The first download goes quickly. You write a script, the table fills up and the job seems done. In
+            fact it has only begun, because data is not something you get once. You have to get it every day,
+            and the source never promised you anything.
+          </p>
+          <h2>Every source speaks its own language</h2>
+          <p>
+            One source is not a problem yet. Trouble starts with the second and third, because each describes
+            the same thing in its own way:
+          </p>
+          <pre><code>source A:  "Warszawa", 12 000 zł, 03.04.2026
+source B:  "WAW", 12000.00 PLN, 2026-04-03
+source C:  "Warsaw", 12k, 04/03/26</code></pre>
+          <p>
+            To a person this is the same information three times. To a program it is three different cities,
+            three different amounts and a date that could be in March or in April.
+          </p>
+          <p>
+            So the data has to be normalised, that is, brought to one form: shared names, units, currencies
+            and formats. This takes a dictionary of equivalents, and that dictionary is never finished. Every
+            so often a new name, abbreviation or typo turns up. It is better to put an unknown value aside for
+            checking than to guess what the author meant.
+          </p>
+          <h2>The website that looked different yesterday</h2>
+          <p>
+            Scraping, or collecting data straight from websites, adds a second difficulty. The site was made
+            for people, not for your script, so its authors change it whenever they like and without warning:
+          </p>
+          <ul>
+            <li>
+              <strong>The structure changes.</strong> The price was in one place, after a redesign it is in
+              another, and the script keeps looking where it used to be.
+            </li>
+            <li>
+              <strong>The protection changes.</strong> Request limits appear, or a login, or a check that
+              there is a human on the other side.
+            </li>
+            <li>
+              <strong>The content changes.</strong> A field that was always filled in becomes optional or
+              starts to mean something else.
+            </li>
+          </ul>
+          <p>
+            New protection is often a sign that the owner does not want automated downloads. Instead of racing
+            against it, it is better to check the terms, look for an official API or ask for access. An
+            agreement with the provider can be cheaper than constantly repairing a script, and it lets you
+            sleep at night.
+          </p>
+          <h2>The worst failure is the silent one</h2>
+          <p>
+            When a script crashes, you see it at once. It is worse when it keeps running, reports success and
+            saves empty fields or yesterday’s values. Nobody notices until somebody makes a decision based on
+            them.
+          </p>
+          <p>
+            That is why the script alone is not enough. You need an alarm that watches not only whether the
+            program runs but also what it brought back:
+          </p>
+          <ul>
+            <li>
+              <strong>Number of records.</strong> Usually about a thousand arrive, and today there were forty.
+            </li>
+            <li>
+              <strong>Empty fields.</strong> Yesterday the price was missing in 2% of records, today in half
+              of them.
+            </li>
+            <li><strong>Freshness.</strong> How long has it been since anything new appeared?</li>
+            <li><strong>Common sense.</strong> Has the average suddenly doubled?</li>
+          </ul>
+          <h2>When the data is critical, time matters</h2>
+          <p>
+            <a href="how-valuation-engine-works.html">If prices, reports</a> or customers’ decisions depend on
+            the data, a failure of the source is a failure of the product. It cannot wait until Monday. So it
+            is worth settling a few things in advance:
+          </p>
+          <ul>
+            <li><strong>Who gets the alarm</strong>, and who takes it when that person is away.</li>
+            <li>
+              <strong>What the user sees.</strong> It is usually better to show the last good data with its
+              date than fresh but wrong data.
+            </li>
+            <li>
+              <strong>How to catch up.</strong> Raw responses are worth keeping, because after a fix you can
+              process them again. What was never downloaded often cannot be recovered.
+            </li>
+            <li>
+              <strong>What can replace the source.</strong> A second source, even a worse one, is the
+              difference between an inconvenience and downtime.
+            </li>
+          </ul>
+          <p>
+            Not every source deserves this much care. An alarm at two in the morning makes sense only where
+            something will really happen before dawn.
+          </p>
+          <h2>What to ask at the start</h2>
+          <p>
+            An honest answer to “how much does it cost to get this data?” has two parts: the cost of doing it
+            once and the cost of keeping it going. The first is usually smaller than it seems. The second
+            depends on how many sources there are, how often they change and how fast you need to react. It is
+            better to work it out before you start than after the first failure.
+          </p>
+        </div>
+      </article>
+      <div class="bx post-cta">
+        <p><strong>Have a similar problem to solve?</strong></p>
+        <a href="../../index.html#contact">Get in touch</a>
+      </div>
+      <h2><mark>Read next</mark></h2>
+      <div class="bl">
+        <a href="how-valuation-engine-works.html"
+          ><b>What is it worth? How a valuation engine works</b
+          ><span
+            >Similar listings, adjustments and a weighted average. Why a good valuation is not one number but
+            a number with reasons.</span
+          ></a
+        ><a href="what-to-automate.html"
+          ><b>What is worth automating, and what is better left alone</b
+          ><span
+            >A quarter of an hour a day is 55 hours a year. How to find the tasks in a company that are really
+            worth handing over to a computer.</span
+          ></a
+        >
+      </div>
+    </main>
+    <script src="../../js/blog.js"></script>
+  </body>
+</html>
