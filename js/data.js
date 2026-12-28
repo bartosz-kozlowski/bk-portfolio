@@ -42,6 +42,8 @@ const DATA = {
       h1: 'Cześć!',
       h2: 'Tu Bartek Kozłowski',
       close: 'Zamknij',
+      prev: 'Poprzednie zdjęcie',
+      next: 'Następne zdjęcie',
       blogHeading: 'Blog',
       post1Title: 'Program, który ma wygrać z zeszytem',
       post1Text:
@@ -121,6 +123,8 @@ const DATA = {
       h1: 'Hi!',
       h2: 'I’m Bartek Kozłowski',
       close: 'Close',
+      prev: 'Previous image',
+      next: 'Next image',
       blogHeading: 'Blog',
       post1Title: 'Building an app that has to beat a notebook',
       post1Text:

@@ -40,14 +40,17 @@ const links = (p) =>
         `<a class="src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label ? L(l.label) : t('source'))}</a>`,
     )
     .join('');
-const gallery = (p) =>
-  p.media
+const pics = (p) => p.media.filter((m) => !isV(m.src));
+const gallery = (p) => {
+  let k = 0;
+  return p.media
     .map((m) =>
       isV(m.src)
         ? `<video src="${url(m.src)}" poster="${m.poster ? url(m.poster) : ''}" controls playsinline preload="none"></video>`
-        : `<a href="${url(m.src)}" target="_blank" rel="noopener"><img src="${url(m.src)}" alt="${name(p)}: ${esc(m.label)}" loading="lazy"></a>`,
+        : `<a href="${url(m.src)}" target="_blank" rel="noopener" data-lb="${k++}"><img src="${url(m.src)}" alt="${name(p)}: ${esc(L(m.label))}" loading="lazy"></a>`,
     )
     .join('');
+};
 const t = (k) => T[lang][k] ?? T[lang].nav[k] ?? '';
 
 const dlg = document.createElement('dialog');
@@ -67,9 +70,64 @@ dlg.addEventListener('close', () => {
   document.documentElement.style.overflow = '';
   dlg.innerHTML = '';
 });
+const lb = document.createElement('dialog');
+lb.className = 'lb';
+lb.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure><button class="lb-x" data-lbx></button><button class="lb-nav lb-prev" data-lbn="-1">‹</button><button class="lb-nav lb-next" data-lbn="1">›</button>`;
+document.body.append(lb);
+const lbImg = $('img', lb),
+  lbCap = $('figcaption', lb);
+let lbSet = [],
+  lbAt = 0;
+function lbGo(n) {
+  lbAt = (n + lbSet.length) % lbSet.length;
+  const m = lbSet[lbAt];
+  lbImg.src = url(m.src);
+  lbImg.alt = L(m.label);
+  lbCap.textContent = (L(m.label) ? L(m.label) + ' · ' : '') + `${lbAt + 1} / ${lbSet.length}`;
+  [lbAt - 1, lbAt + 1].forEach((j) => {
+    const q = lbSet[(j + lbSet.length) % lbSet.length];
+    if (q) new Image().src = url(q.src);
+  });
+}
+function lbOpen(p, n) {
+  lbSet = pics(p);
+  lb.classList.toggle('one', lbSet.length < 2);
+  $('[data-lbx]', lb).textContent = '✕';
+  $('[data-lbx]', lb).setAttribute('aria-label', t('close'));
+  $('.lb-prev', lb).setAttribute('aria-label', t('prev'));
+  $('.lb-next', lb).setAttribute('aria-label', t('next'));
+  lbGo(n);
+  lb.showModal();
+}
+lb.addEventListener('click', (e) => {
+  const n = e.target.closest('[data-lbn]');
+  if (n) return lbGo(lbAt + +n.dataset.lbn);
+  if (e.target !== lbImg) lb.close();
+});
+lb.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') lbGo(lbAt - 1);
+  else if (e.key === 'ArrowRight') lbGo(lbAt + 1);
+});
+let tx = null;
+lb.addEventListener('touchstart', (e) => (tx = e.touches.length === 1 ? e.touches[0].clientX : null), {
+  passive: true,
+});
+lb.addEventListener('touchend', (e) => {
+  if (tx == null || lbSet.length < 2) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  tx = null;
+  if (Math.abs(dx) > 50) lbGo(lbAt + (dx < 0 ? 1 : -1));
+});
+lb.addEventListener('close', () => lbImg.removeAttribute('src'));
+
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-p]');
   if (b) return show(b.dataset.p);
+  const z = e.target.closest('[data-lb]');
+  if (z && !(e.ctrlKey || e.metaKey || e.shiftKey || e.button)) {
+    e.preventDefault();
+    return lbOpen(P(dlg.dataset.id), +z.dataset.lb);
+  }
   if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
 });
 const form = () =>
