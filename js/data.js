@@ -652,23 +652,23 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/playerb.png',
+          src: 'img/playerb.webp',
           label: 'detekcja zawodników',
         },
         {
-          src: 'img/tm-1-1b.png',
+          src: 'img/tm-1-1b.webp',
           label: 'mapa taktyczna 1',
         },
         {
-          src: 'img/tm-1-2.png',
+          src: 'img/tm-1-2.webp',
           label: 'mapa taktyczna 2',
         },
         {
-          src: 'img/tm-1-4.png',
+          src: 'img/tm-1-4.webp',
           label: 'mapa taktyczna 3',
         },
         {
-          src: 'img/tm-2-1b.png',
+          src: 'img/tm-2-1b.webp',
           label: 'mapa - mecz 2',
         },
       ],
@@ -700,23 +700,23 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/agronote-mapa.jpg',
+          src: 'img/agronote-mapa.webp',
           label: 'mapa gospodarstwa',
         },
         {
-          src: 'img/agronote-pulpit.jpg',
+          src: 'img/agronote-pulpit.webp',
           label: 'pulpit',
         },
         {
-          src: 'img/agronote-stado.jpg',
+          src: 'img/agronote-stado.webp',
           label: 'stado bydła',
         },
         {
-          src: 'img/agronote-finanse.jpg',
+          src: 'img/agronote-finanse.webp',
           label: 'opłacalność pól',
         },
         {
-          src: 'img/agronote-dokumenty.jpg',
+          src: 'img/agronote-dokumenty.webp',
           label: 'dokumenty i kontrola',
         },
       ],
@@ -748,23 +748,23 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/agriculture-strona.jpg',
+          src: 'img/agriculture-strona.webp',
           label: 'strona publiczna',
         },
         {
-          src: 'img/agriculture-wpis.jpg',
+          src: 'img/agriculture-wpis.webp',
           label: 'edycja wpisu',
         },
         {
-          src: 'img/agriculture-strony.jpg',
+          src: 'img/agriculture-strony.webp',
           label: 'lista stron',
         },
         {
-          src: 'img/agriculture-tlumaczenia.jpg',
+          src: 'img/agriculture-tlumaczenia.webp',
           label: 'tłumaczenia',
         },
         {
-          src: 'img/agriculture-wyglad.jpg',
+          src: 'img/agriculture-wyglad.webp',
           label: 'wygląd strony',
         },
       ],
@@ -796,19 +796,19 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/lista.png',
+          src: 'img/lista.webp',
           label: 'lista zawodników',
         },
         {
-          src: 'img/details.png',
+          src: 'img/details.webp',
           label: 'szczegóły zawodnika',
         },
         {
-          src: 'img/logowanie.png',
+          src: 'img/logowanie.webp',
           label: 'logowanie',
         },
         {
-          src: 'img/ranking.png',
+          src: 'img/ranking.webp',
           label: 'ranking',
         },
       ],
@@ -845,12 +845,12 @@ const DATA = {
       media: [
         {
           src: 'videos/telefon_bkozlowski_155869.mp4',
-          poster: 'img/telefon_koktajl.png',
+          poster: 'img/telefon_koktajl.webp',
           label: 'wersja mobilna',
         },
         {
           src: 'videos/tablet_bkozlowski_155869.mp4',
-          poster: 'img/cropped-tryb jasny.png',
+          poster: 'img/cropped-tryb jasny.webp',
           label: 'wersja na tablet',
         },
       ],
@@ -886,11 +886,11 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/zbd.jpg',
+          src: 'img/zbd.webp',
           label: 'interfejs APEX',
         },
         {
-          src: 'img/zbd2.jpg',
+          src: 'img/zbd2.webp',
           label: 'interfejs APEX 2',
         },
       ],
@@ -915,11 +915,11 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/zimowe-ruiny.jpg',
+          src: 'img/zimowe-ruiny.webp',
           label: 'Zimowe ruiny',
         },
         {
-          src: 'img/zimowe-ruiny-walka.jpg',
+          src: 'img/zimowe-ruiny-walka.webp',
           label: 'walka ze strażnikiem',
         },
       ],
@@ -942,7 +942,7 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/space-shooter.jpg',
+          src: 'img/space-shooter.webp',
           label: 'wybór statku i rozgrywka',
         },
       ],
@@ -969,7 +969,7 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/wisielec.jpg',
+          src: 'img/wisielec.webp',
           label: 'rozgrywka i ranking graczy',
         },
       ],
@@ -1023,11 +1023,11 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/oldcar.jpg',
+          src: 'img/oldcar.webp',
           label: 'input',
         },
         {
-          src: 'img/wynik_oldcar_omp100.jpg',
+          src: 'img/wynik_oldcar_omp100.webp',
           label: 'output',
         },
       ],
@@ -1055,7 +1055,7 @@ const DATA = {
       media: [
         {
           src: 'videos/Wulkan.mp4',
-          poster: 'img/wulkan.png',
+          poster: 'img/wulkan.webp',
           label: 'symulacja wulkanu',
         },
       ],
@@ -1078,11 +1078,11 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/pong_game.jpg',
+          src: 'img/pong_game.webp',
           label: 'gra Pong',
         },
         {
-          src: 'img/schemat_pong.jpg',
+          src: 'img/schemat_pong.webp',
           label: 'schemat',
         },
       ],
@@ -1109,7 +1109,7 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/App.png',
+          src: 'img/App.webp',
           label: 'aplikacja',
         },
       ],
@@ -1136,11 +1136,11 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/code-miniaturki.png',
+          src: 'img/code-miniaturki.webp',
           label: 'generowanie miniaturek',
         },
         {
-          src: 'img/code-search.png',
+          src: 'img/code-search.webp',
           label: 'wyszukiwanie tekstu',
         },
       ],
@@ -1194,7 +1194,7 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/put-friends.png',
+          src: 'img/put-friends.webp',
           label: 'gra',
         },
       ],
@@ -1244,7 +1244,7 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/routemaster.png',
+          src: 'img/routemaster.webp',
           label: 'aplikacja',
         },
       ],
@@ -1294,16 +1294,16 @@ const DATA = {
       },
       media: [
         {
-          src: 'img/arduino.png',
+          src: 'img/arduino.webp',
           label: 'pojazd Arduino',
         },
         {
-          src: 'img/plytkatraw.png',
+          src: 'img/plytkatraw.webp',
           label: 'własna płytka PCB',
         },
         {
           src: 'videos/Roboday.mp4',
-          poster: 'img/cropped-robot.jpg',
+          poster: 'img/cropped-robot.webp',
           label: 'budowa robotów',
         },
       ],
